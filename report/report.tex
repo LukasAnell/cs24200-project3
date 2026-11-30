@@ -88,11 +88,11 @@ Inertia falls from a value of $1.09 \times 10^6$ at $k = 2$, to $4.19 \times 10^
 As k increases, the relative drop increases, at $5.2\%$ from $k = 2$ to $4$, $5.9\%$ from $4$ to $8$, $8.6\%$ from $8$ to $16$, $12.2\%$ from $16$ to $32$, $20.9\%$ from $32$ to $64$, and $32.4\%$ from $64$ to $128$.
 The inertia can only decrease as $k$ increases, so a smaller inertia on its own isn't a good reason to pick a larger value for $k$.
 
-Instead of using the inertia curve, I decided $k$ depending on if the clusteres were useable for 2(c).
+Instead of using the inertia curve, I decided $k$ depending on if the clusters were usable for 2(c).
 I picked $k = 4$, which was the largest value in the sweep where every cluster still has at least $15$ users, at $457$, $80$, $15$, and $58$ users.
 Section 2(c) only explores movies rated by at least $10\%$ of a cluster's users, so if the cluster has a small number of users, it doesn't really do anything anymore.
 When testing with $k = 8$ and $k = 16$, some clusters only had $1$--$3$ users, and going from $k = 4$ to $k = 8$ only lowered inertia by $5.9\%$.
-I also did not look at $k 2$.
+I also did not look at $k = 2$.
 My choice of $k = 4$ is treated as a temporary choice, and I return to it in 4(b).
 
 \subsection*{2(c) Top Movies per Cluster}
@@ -124,16 +124,16 @@ My choice of $k = 4$ is treated as a temporary choice, and I return to it in 4(b
     \label{tab:cluster_top}
 \end{table}
 
-Table~\ref{tab:cluster_top} shows that the main differences between clusters is in how often their users rate, rather than what they like.
+Table~\ref{tab:cluster_top} shows that the main differences between clusters are in how often their users rate, rather than what they like.
 In cluster 0, the median number of ratings per user is $50$, with $296.5$ in cluster 1, $1{,}218$ in cluster 2, and $251.5$ in cluster 3.
-The ranges of ratings for each cluster is also very large, at $20$--$518$, $127$--$1{,}115$, $728$--$2{,}698$, and $100$--$943$ for clusters 0-3 respectively.
+The ranges of ratings for each cluster are also very large, at $20$--$518$, $127$--$1{,}115$, $728$--$2{,}698$, and $100$--$943$ for clusters 0-3 respectively.
 Here, k-means runs on the matrix where unrated entries are stored as $0$, so the distance between $2$ users would be mostly determined by how many movies each has rated, with the clusters forming based on that.
 Cluster 0 is a large group of people who don't rate very often, and cluster 2 is a smaller group of people who do rate often.
 
 Both clusters 0 and 1 have mainstream movies as their top.
 \emph{The Shawshank Redemption} is at the top of both clusters (mean of $4.40$ over $207$ raters in cluster 0, and $4.57$ from $64$ raters in cluster 1), along with \emph{American History X}, \emph{The Godfather: Part II} and \emph{Pulp Fiction}.
 All of these films are historically extremely popular films that most raters in any group would be likely to score highly, so I would ignore those when considering a cluster's tastes.
-Cluster 2's top movies were only rated by $2$ of its $15$ users, which was enough to pass the $10\%$ filter, but can just be considered noise.
+Cluster 2's top movies were each rated by only $2$ of its $15$ users, which was enough to pass the $10\%$ filter, but can just be considered noise.
 Cluster 3 does seem like it may share a theme, with \emph{Lawrence of Arabia} and \emph{Touch of Evil} both being classic films, and \emph{Bottle Rocket} is a cult classic.
 However, those movies only have between $6$ and $17$ raters out of the $58$ users in cluster 3.
 
