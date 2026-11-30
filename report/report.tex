@@ -106,7 +106,7 @@ Instead of using the inertia curve, I decided $k$ depending on if the clusters w
 I picked $k = 4$, which was the largest value in the sweep where every cluster still has at least $15$ users, at $457$, $80$, $15$, and $58$ users.
 Section 2(c) only explores movies rated by at least $10\%$ of a cluster's users, so if the cluster has a small number of users, it doesn't really do anything anymore.
 When testing with $k = 8$ and $k = 16$, some clusters only had $1$--$3$ users, and going from $k = 4$ to $k = 8$ only lowered inertia by $5.9\%$.
-I also did not look at $k = 2$.
+At $k = 2$, the clusters have $516$ and $94$ users, with medians of $56$ and $466$ ratings per user, so $k = 2$ also mainly splits the users by how much they rate.
 My choice of $k = 4$ is treated as a temporary choice, and I return to it in 4(b).
 
 \subsection*{2(c) Top Movies per Cluster}
