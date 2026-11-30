@@ -155,26 +155,26 @@ The method of ranking also means that \emph{Platoon}, with $9$ raters, was liste
 
 Figure~\ref{fig:pca} doesn't show the movies separating by genre.
 Instead, the group of points forms a kind of cone shape, with a denser collection of points near the origin that spreads out to the right along PC1, and it seems like the colors overlap almost completely throughout the plot.
-Comedy and Drama, which were the two largest groups at $2{,}776$ and $2{,}218$ movies respectively, are found across the whole range of both of the components, and it doesn't seem like there's any specific region that solely belongs to a single genre.
-For Action movies, there does seem to be a slight tendency for them to be higher on PC1 at moderate PC1 values, but it's hard to tell with the density of the points near the origin.
+Comedy and Drama, which were the two largest groups at $2{,}776$ and $2{,}218$ movies respectively, are found across the denser part of the plot, and it doesn't seem like there's any specific region that solely belongs to a single genre.
+Action and Adventure movies do seem to make up a lot of the high-PC1 tail on the right, but it's hard to tell anything about the points that are near the origin.
 
 I think the cone shape that appears in the figure can be explained by something else.
 PC1 explains $17.6\%$ of the variance, and its rank correlation with the number of raters per movie is $0.919$, so PC1 is mostly a popularity axis, with movies with fewer ratings sitting near the origin and movies with more ratings being further along PC1.
-PC2 can also explain for $4.2\%$ of the variance, and has a rank correlation of only $-0.118$ with the number of raters.
+PC2 also explains $4.2\%$ of the variance, and has a rank correlation of only $-0.118$ with the number of raters.
 This means that PC2 isn't related to popularity in the same way that PC1 is, but I still couldn't find a pattern in it that lines up with genre either.
-Because most of the movies in the dataset don't have very many ratings, most of the points are packed very tightly near the origin, which makes it hard to see any type of structure or pattern among them.
-I think the most likely reason the plot doesn't show a lot of genre structure is because genre is a property of what a movie is, while PC1 and PC2 mostly capture how widely it was watched, so that data is lost.
+Most of the points are packed very tightly near the origin, which makes it hard to see any type of structure or pattern among them.
+I think the most likely reason the plot doesn't show a lot of genre structure is that genre is a property of what a movie is, while PC1 and PC2 mostly capture how widely it was watched.
 
 \subsection*{3(d) Intrinsic Dimensionality}
 
 It takes $153$ components to reach $80\%$ of the variance, and $17$ components to reach $40\%$, with cumulative values of $0.8010$ and $0.4053$.
 The two components in Figure~\ref{fig:pca} together can explain $21.8\%$, which is about half of the $40\%$ target, but only about a fourth of the $80\%$ one.
 The matrix has a total of $610$ columns, with one column per user, so $153$ components is only about a quarter of the maximum.
-This would mean that variance is spread over many directions and the data isn't two-dimensional.
+This would mean that variance is spread over many directions and the data isn't close to two-dimensional.
 
 For the visualization in 3(c), this means that the plot will only keep a small part of the information in the data, and about $78\%$ of the variance isn't shown.
-Movies that look like they're close together in the plot could be far about in the other components, and vice-versa.
-This means that the lack of genre structure in 3(c) shows that the genre isn't visible in just the two directions that explain the most variance.
+Movies that look like they're close together in the plot could be far apart in the other components, and vice-versa.
+This means that the lack of genre structure in 3(c) only shows that genre isn't visible in the two directions that explain the most variance.
 Therefore, the $2$-dimensional plot used can only be used as a rough summary of the data and I can't draw strong conclusions solely based off of it.
 
 \section{Singular Value Decomposition}
