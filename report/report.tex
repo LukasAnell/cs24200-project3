@@ -212,13 +212,13 @@ Therefore, the $2$-dimensional plot used can only be used as a rough summary of 
 
 Table~\ref{tab:variance} shows that the SVD variance explained is higher than the k-means variance explained at every $k$, varying by $7.9$--$11.1$ percentage points.
 The two components of the SVD in 4(c) can explain $17.3\%$ of the variance, while k-means with $k = 4$ only explains $14.1\%$.
-This shows that only a small number of SVD directions can describe the user data at least as well as the same number of clusters.
+This suggests that a small number of SVD directions can describe more of the variance in the user data than the same number of clusters, although the two are not directly comparable, since the SVD gives $k$ directions and k-means gives $k$ cluster centers.
 
-Neither of the columns level off either.
+Neither column levels off.
 As $k$ grows, both of them gain more from each doubling, with the SVD column rising by $4.9$ points from $k = 2$ to $4$ and by $15.8$ points from $k = 64$ to $128$.
 At the same time, the k-means column rises by $4.7$ and $16.7$ points over the same changes in $k$.
-Therefore, I don't think 4(b) supports $k = 4$ as a natural number of clusters.
-However, I think it's still a practical choice because it makes the clusters large enough to use in 2(c), but I won't claim that the data has 4 groups.
+This matches the lack of an elbow in Figure~\ref{fig:inertia}, so I don't think 4(b) supports $k = 4$ as a natural number of clusters.
+I think it's still a practical choice because it makes the clusters large enough to use in 2(c), but I won't claim that the data has 4 groups.
 
 \subsection*{4(d) Users in the SVD Embedding}
 
@@ -231,20 +231,21 @@ However, I think it's still a practical choice because it makes the clusters lar
 
 In Figure~\ref{fig:svd_users}, the clusters from 2(c) are at different places, mostly along the first SVD component.
 Cluster 0, which is labeled in red and has $457$ users, is very tightly packed near the origin, and cluster 2, which is green and has just $15$ users, is furthest to the right.
-Cluster 2 also has one user past $128$ on SVD component 1.
+Cluster 2 also has one user at around $130$ on SVD component 1.
 Cluster 1 (blue) and cluster 3 (purple) are between them.
-These results fit what I found in 2(c), that the rank correlation between SVD component 1 and the number of movies a user has rated is $0.931$, which means that component mostly measures how active a user is, with the clusters being ordered along it by activity.
+These results fit what I found in 2(c), where the clusters differed mainly in how much their users rate.
+The rank correlation between SVD component 1 and the number of movies a user has rated is $0.931$, which means that component mostly measures how active a user is, with the clusters being ordered along it by activity.
 
-SVD Component 2 is different, however, with its rank correlation with the same number of movies only being at $-0.032$, so it's not measuring activity.
+SVD component 2 is different, however, since its rank correlation with the number of movies rated is only $-0.032$, so it's not measuring activity.
 Clusters 1 and 3 have similar levels of activity (median $296.5$ and $251.5$ ratings per user, respectively), but cluster 1 is mostly above $0$ for SVD component 2, while cluster 3 is mostly below.
-This shows how component 2 can separate those 2 clusters, while component 1 wasn't able to, which could reflect a difference in what they users rate instead of how often.
+This shows how component 2 can separate those 2 clusters, while component 1 wasn't able to, which could reflect a difference in what these users rate instead of how often.
 However, I haven't verified that claim.
 
-Clusters aren't cleanly separated either, and cluster 0 overlaps with the edges of clusters 1 and 3.
+The clusters also aren't cleanly separated, and cluster 0 overlaps with the edges of clusters 1 and 3.
 The two components also only explain $17.3\%$ of the variance, so users who are overlapping in this plot could differ in other components.
 The pattern seems to be very similar when compared with Section 3, with the first component of both the PCA (movies) and the SVD (users) mostly being an activity or popularity axis.
 Both of the plots also form a cone-like shape expanding from the origin.
-In addition, the first two components in both cases are more indicative of how often rating was done, rather than what was rated, so neither of the plots give strong evidence of grouping based on genre or taste.
+In addition, the first component in both cases is more indicative of how often rating was done than of what was rated, so neither plot gives strong evidence of grouping based on taste.
 
 \section{Reflection}
 \label{sec:reflection}
