@@ -24,16 +24,30 @@
 
 \section*{Summary}
 
-% TODO
+In this project, I turned the MovieLens \texttt{ml-latest-small} ratings into a $610 \times 9{,}724$ user-by-movie matrix and applied k-means, PCA, and SVD to it.
+The inertia curve for k-means doesn't have an elbow, so I chose $k = 4$ because it's the largest value where every cluster has at least $15$ users.
+I found that the clusters mostly separate users by how many movies they rate, rather than by genre or preference.
+PCA on the movies only puts $21.8\%$ of the variance in two components, with the first component mostly describing popularity (rank correlation of $0.919$ with the number of raters), so the plot doesn't show any structure centered around the genre of a movie.
+The SVD also gives a similar conclusion, with its first component having a rank correlatino of $0.931$ with the number of movies a user rated.
+Overall, the first directions in this data reflect how much was rated, and I couldn't find any strong evidence of groups forming based on taste.
 
 \section*{Introduction}
 
-% TODO
+This report explores the MovieLens \texttt{ml-latest-small} dataset.
+Section~\ref{sec:s1} builds the user-by-movie ratings matrix.
+Section~\ref{sec:s2} clusters the users with k-means and looks at the top movies in each cluster.
+Section~\ref{sec:s3} applies PCA to the movies and Section~\ref{sec:s4} applies SVD to the users, and each section visualizes the result in two dimensions.
+Section~\ref{sec:reflection} is my personal reflections on the project.
+All figures and numbers come from the scripts in \texttt{src/}.
 
 \section{Transforming Data}
 \label{sec:s1}
 
-% TODO
+I started by reading \texttt{ratings.csv} and built a matrix with one row per user and one column per movie.
+In the whole dataset, there are $610$ users and $9{,}724$ movies, so the matrix's shape is $610 \times 9{,}724$.
+Each entry is the user's rating of the movie, and movies not rated by a given user are stored as $0$.
+This means that a $0$ in the matrix will always mean unrated.
+The movie titles come from \texttt{movies.csv}, joined on \textttt{movieId}.
 
 \subsection*{1(a) Most Rated Movies}
 
