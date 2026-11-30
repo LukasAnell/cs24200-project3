@@ -266,12 +266,13 @@ In addition, the first component in both cases is more indicative of how often r
 
 \subsection{Something I Understand Differently Now}
 
-When I started working on Section2, I expected running k-means on the ratings matrix to find groups of users with similar taste.
+When I started working on Section 2, I expected running k-means on the ratings matrix to find groups of users with similar taste.
 Instead, my findings showed that the clusters actually separated users by how much they were rating.
 In 2(c), the median number of ratings per user is $50$ in cluster 0, $251.5$ in cluster 3, $296.5$ in cluster 1, and $1{,}218$ in cluster 2.
-In 4(d), SVD component 1 has a rank collection of $0.931$ with the number of movies a user rated.
-My reasoning for using $0$ as a placeholder for unrated movies was that users with many ratings will have many nonzero entries, and a user with very few ratings will mostly have zeros, which means the distance between two users can be determined by how many ratings they have before being influenced by what the ratings are.
-Before starting this assignment, I thought of clustering being used to find structure in the data, but now I also think it depends on how the data is encoded.
+In 4(d), SVD component 1 has a rank correlation of $0.931$ with the number of movies a user rated.
+I think the cause is that I used $0$ as a placeholder for unrated movies, meaning that users with many ratings have many nonzero entries, and users with very few ratings are mostly zeros.
+Because of that, the distance between two users is determined by how many ratings they have before it is influenced by what the ratings are.
+Before starting this assignment, I thought of clustering as a way to find structure in the data, but now I also think the result depends on how the data is encoded.
 
 \subsection{A Decision I Made}
 
@@ -279,13 +280,13 @@ To me, the decision that was the least obvious was choosing $k$ in 2(b).
 I had trouble figuring out the most appropriate $k$ for the data at first, because the inertia curve in Figure~\ref{fig:inertia} has no elbow, so I couldn't use that.
 I also considered picking a larger value for $k$ because inertia keeps falling, but I found that inertia always decreases as $k$ grows, so it wouldn't mean anything.
 I tried with $k = 8$ and $16$, but some of the clusters went down to $1$--$3$ users, and I also found that going from $k = 4$ to $k = 8$ only lowered inertia by $5.9\%$.
-Eventually, I chose $k = 4$ because it has the largest value in the sweep where every resulting cluster has at least $15$ users, so the $10\%$ rule in 2(c) can still filter movies.
+Eventually, I chose $k = 4$ because it is the largest value in the sweep where every resulting cluster has at least $15$ users, so the $10\%$ rule in 2(c) can still filter movies.
 
 \subsection{A Moment of Uncertainty}
 
 After I chose $k = 4$, I was unsure about whether it would be justifiable.
 I hoped that using SVD in 4(b) would give me some more insight into a good value for $k$, but the SVD variance explained rises steadily too, going from $0.1728$ at $k = 2$ to $0.7475$ at $k = 128$, which meant I didn't have a good reason to choose $k = 4$.
-Then, when doing 2(c), the clusterse didn't look like groups of movie fans either, as cluster 2 only had $15$ users and its top movies were only rated by $2$ of those users.
+Then, when doing 2(c), the clusters didn't look like groups of movie fans either, as cluster 2 only had $15$ users and its top movies were each rated by only $2$ of those users.
 I ended up keeping $k = 4$ as more of a practical choice, making sure to note that I don't claim the data has four groups.
 
 \subsection{Looking Back}
